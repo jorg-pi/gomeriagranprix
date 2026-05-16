@@ -1,0 +1,225 @@
+:root {
+    --primary-red: #d32f2f;
+    --dark-gray: #212121;
+    --text-dark: #333333;
+    --whatsapp-green: #25D366;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    line-height: 1.8;
+    
+    /* FONDO ELEGIDO AUTOMÁTICAMENTE: Imagen profesional de neumáticos oscuros */
+    background-image: url('https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=1920&q=80');
+    background-color: #2c2c2c; /* Color de respaldo oscuro */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    background-color: rgba(20, 20, 20, 0.9); /* Un poco más oscuro para contrastar con el fondo */
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 8px solid var(--primary-red);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+header p {
+    margin: 15px 0 0;
+    font-size: 1.3rem;
+    color: #cfd8dc;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.grid-casillas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 50px;
+}
+
+.casilla {
+    background-color: rgba(255, 255, 255, 0.96); /* Blanco semi-transparente */
+    border-radius: 15px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); /* Sombra más fuerte para destacar sobre fondo oscuro */
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-top: 8px solid var(--primary-red);
+}
+
+.casilla:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.casilla h2 {
+    color: var(--dark-gray);
+    margin-top: 0;
+    font-size: 1.8rem;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.intro-texto {
+    color: #555;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.casilla ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.casilla ul li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+}
+
+.casilla ul li::before {
+    content: '✓';
+    color: var(--primary-red);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.info-label {
+    font-weight: bold;
+    color: var(--dark-gray);
+    display: block;
+    margin-top: 25px;
+    font-size: 1.1rem;
+}
+
+.info-data {
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.destacado {
+    color: #f57c00;
+    font-weight: bold;
+}
+
+.numero-grande {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary-red);
+}
+
+.link-instagram {
+    color: var(--primary-red);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.link-instagram:hover {
+    text-decoration: underline;
+}
+
+/* --- Casilla Exclusiva de WhatsApp --- */
+.casilla-wp {
+    border-top: 8px solid var(--whatsapp-green);
+    /* Estas 4 líneas son la clave para centrar TODO el contenido horizontalmente */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+
+.casilla-wp h2 {
+    border-bottom-color: #c8e6c9;
+    width: 100%; /* Asegura que la línea divisoria ocupe todo el ancho */
+}
+
+.contacto-nombre {
+    font-size: 1.8rem;
+    color: var(--whatsapp-green);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.qr-container {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: white;
+    border: 3px solid #eeeeee;
+    border-radius: 12px;
+}
+
+.qr-image {
+    display: block;
+    max-width: 200px;
+    height: auto;
+}
+
+.texto-movil {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.wp-button {
+    background-color: var(--whatsapp-green);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.wp-button:hover {
+    background-color: #1ebe57;
+}
+
+footer {
+    background-color: rgba(20, 20, 20, 0.95);
+    color: #b0bec5;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    .grid-casillas {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .casilla {
+        padding: 30px;
+    }
+}
